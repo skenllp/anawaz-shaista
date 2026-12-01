@@ -1,7 +1,6 @@
-/* Guest wishes setup: see SETUP.md. Leave empty to run in preview mode (wishes are shown on this device only). */
+/* Wishes are sent to the family's WhatsApp. Firebase is optional (shows wishes live on the page): see SETUP.md. */
 window.SITE_CONFIG = {
-  // Firebase web app settings for THIS wedding's own Firebase project.
-  // (wishes are saved in Firestore and shown live on the site)
+  WHATSAPP_NUMBER: "919662404949",
   FIREBASE: {
     apiKey: "",
     authDomain: "",

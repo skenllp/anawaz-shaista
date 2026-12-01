@@ -7,14 +7,14 @@
 <meta name="description" content="You are warmly invited to the Nikah and Reception of Anawaz and Adu. Shaista. 19 &amp; 20 December 2026, Kings Resort, Silvassa.">
 <meta name="author" content="Kureshi &amp; Syed Family">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://YOUR-DOMAIN-HERE/">
+<link rel="canonical" href="https://anawaz-shaista.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_IN">
 <meta property="og:site_name" content="Anawaz &amp; Adu. Shaista Wedding">
 <meta property="og:title" content="Anawaz &amp; Adu. Shaista | Wedding Invitation">
 <meta property="og:description" content="Nikah: Saturday, 19 December 2026 &middot; Reception: Sunday, 20 December 2026 &middot; Kings Resort, Silvassa. Join us to celebrate.">
-<meta property="og:url" content="https://YOUR-DOMAIN-HERE/">
-<meta property="og:image" content="https://YOUR-DOMAIN-HERE/og-image.jpg">
+<meta property="og:url" content="https://anawaz-shaista.vercel.app/">
+<meta property="og:image" content="https://anawaz-shaista.vercel.app/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Anawaz &amp; Adu. Shaista | Wedding Invitation">
 <meta name="twitter:description" content="Nikah 19 December &middot; Reception 20 December 2026 &middot; Kings Resort, Silvassa.">
-<meta name="twitter:image" content="https://YOUR-DOMAIN-HERE/og-image.jpg">
+<meta name="twitter:image" content="https://anawaz-shaista.vercel.app/og-image.jpg">
 <meta name="theme-color" content="#1f3358">
 <script type="application/ld+json">
 [{"@context":"https://schema.org","@type":"Event","name":"Nikah Ceremony of Anawaz &amp; Adu. Shaista","startDate":"2026-12-19T19:00:00+05:30","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"Kings Resort","address":{"@type":"PostalAddress","streetAddress":"Sayli Road, Beside Namo Medical College","addressLocality":"Silvassa","addressRegion":"Dadra &amp; Nagar Haveli","addressCountry":"IN"}}},
@@ -650,14 +650,19 @@ footer a:hover{color:#fff;border-color:#fff}
     if(!name || !text){ wh.textContent = "Please add your name and a message."; return; }
     if(wf.website.value){ return; }
     wb.disabled = true; wb.textContent = "Sending"; wh.textContent = "";
+    // wishes are delivered to the family on WhatsApp (opened in the sender's WhatsApp)
+    var wa = "https://wa.me/" + (CFG.WHATSAPP_NUMBER || "919662404949") + "?text=" +
+      encodeURIComponent("Wishes for Anawaz & Adu. Shaista\n\nFrom: " + name + "\n\n" + text);
+    var win = window.open(wa, "_blank"); if(win){ try{ win.opener = null; }catch(x){} }
     function ok(msg){ $("w-text").value = ""; wb.disabled = false; wb.textContent = "Send your wish"; wh.textContent = msg; }
+    var tail = win ? " Please press Send in WhatsApp to deliver it." : " If WhatsApp did not open, please allow pop-ups and try again.";
     if(fb){
       fb.fs.addDoc(fb.col, {name:name, text:text, createdAt:fb.fs.serverTimestamp()})
-        .then(function(){ ok("Thank you for your blessing."); })
-        .catch(function(){ wb.disabled = false; wb.textContent = "Send your wish"; wh.textContent = "Could not send. Please try again."; });
+        .then(function(){ ok("Thank you for your blessing." + tail); })
+        .catch(function(){ ok("Thank you for your blessing." + tail); });
     } else {
       local.unshift({name:name, text:text, at:new Date()}); render(local);
-      ok("Preview only: add your Firebase settings in config.js to save wishes for everyone.");
+      ok("Thank you for your blessing." + tail);
     }
   });
 

@@ -4,11 +4,13 @@
 index.html, config.js, og-image.jpg, hero-clouds.mp4, hero-poster.jpg, gate-bg.jpg, blue-bg.jpg, song.mp3
 Host them in one folder (Vercel, Netlify, GitHub Pages, etc.). Wishes only save when the site is online.
 
-## 1. Set your website address (important for sharing previews)
-Open index.html and replace every `https://YOUR-DOMAIN-HERE/` with your real address (keep the trailing slash).
-It appears in the canonical link, og:url, og:image and twitter:image tags. WhatsApp/Facebook need the full https address of og-image.jpg to show the preview.
+## 1. Website address
+Already set to https://anawaz-shaista.vercel.app/ (canonical, og:url, og:image, twitter:image). If you use a different address, replace it in index.html.
 
-## 2. Guest wishes with Firebase (use a NEW project for this wedding)
+## 2. Guest wishes
+Every wish opens WhatsApp to +91 96624 04949 with the guest's name and message ready to send (number set in config.js as WHATSAPP_NUMBER). The guest must press Send in WhatsApp.
+
+### Optional: show wishes live on the page with Firebase (use a NEW project for this wedding)
 1. Go to console.firebase.google.com, create a project, then add a Web app (</>).
 2. Copy apiKey, authDomain, projectId and appId into FIREBASE in config.js.
 3. Build > Firestore Database > Create database (production mode).
