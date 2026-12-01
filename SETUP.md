@@ -1,4 +1,4 @@
-# Setup: Alnawaz Kureshi & Adv. Shaista wedding invitation
+# Setup: Alnawaz & Adv. Shaista wedding invitation
 
 ## Files to upload
 index.html, config.js, og-image.jpg, location-qr.png, couple.mp4, hero-poster.jpg, gate-bg.jpg, blue-bg.jpg, song.mp3
