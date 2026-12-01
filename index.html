@@ -370,7 +370,7 @@ footer a:hover{color:#fff;border-color:#fff}
 
 <header class="hero" id="top">
   <div class="stage">
-  <video id="hero-video" src="hero-clouds.mp4" poster="hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <video id="hero-video" src="hero-clouds.mp4" poster="hero-poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true"></video>
   <button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Play music">
     <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
     <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
@@ -598,6 +598,11 @@ footer a:hover{color:#fff;border-color:#fff}
   // cover + sound
   var gate = $("gate"), hv = $("hero-video"), sb = $("sound");
   document.documentElement.style.overflow = "hidden";
+  // make sure the hero video always starts (autoplay can be blocked until the first tap)
+  hv.muted = true; hv.defaultMuted = true; hv.setAttribute("muted","");
+  function playVideo(){ var vp = hv.play(); if(vp && vp.catch){ vp.catch(function(){}); } }
+  playVideo(); hv.addEventListener("canplay", playVideo);
+  ["touchstart","pointerdown","click","scroll"].forEach(function(ev){ addEventListener(ev, function once(){ if(hv.paused){ playVideo(); } else { removeEventListener(ev, once); } }, {passive:true}); });
   var au = $("music"), want = false;
   function setBtn(on){ sb.setAttribute("aria-pressed", on ? "true" : "false"); sb.setAttribute("aria-label", on ? "Mute music" : "Play music"); }
   function playSound(){
@@ -607,13 +612,13 @@ footer a:hover{color:#fff;border-color:#fff}
   }
   function stopSound(){ want = false; au.pause(); setBtn(false); }
   $("open").addEventListener("click", function(){
-    gate.classList.add("gone"); document.documentElement.style.overflow = "";
+    gate.classList.add("gone"); document.documentElement.style.overflow = ""; playVideo();
     setTimeout(function(){ gate.style.display = "none"; }, 950);
     playSound();
   });
   sb.addEventListener("click", function(){ if(au.paused){ playSound(); } else { stopSound(); } });
   document.addEventListener("visibilitychange", function(){
-    if(document.hidden){ au.pause(); } else if(want){ au.play().catch(function(){}); }
+    if(document.hidden){ au.pause(); } else { if(want){ au.play().catch(function(){}); } playVideo(); }
   });
 
   // Wishes -> Firebase Firestore (live)
