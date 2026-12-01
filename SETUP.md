@@ -1,7 +1,7 @@
 # Setup: Anawaz & Adu. Shaista wedding invitation
 
 ## Files to upload
-index.html, config.js, og-image.jpg, hero-clouds.mp4, hero-poster.jpg, couple.mp4, couple-poster.jpg, gate-bg.jpg, blue-bg.jpg, song.mp3
+index.html, config.js, og-image.jpg, couple.mp4, hero-poster.jpg, gate-bg.jpg, blue-bg.jpg, song.mp3
 Host them in one folder (Vercel, Netlify, GitHub Pages, etc.). Wishes only save when the site is online.
 
 ## 1. Website address
