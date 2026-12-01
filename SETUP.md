@@ -1,7 +1,7 @@
-# Setup: Anawaz & Adu. Shaista wedding invitation
+# Setup: Alnawaz Kureshi & Adv. Shaista wedding invitation
 
 ## Files to upload
-index.html, config.js, og-image.jpg, couple.mp4, hero-poster.jpg, gate-bg.jpg, blue-bg.jpg, song.mp3
+index.html, config.js, og-image.jpg, location-qr.png, couple.mp4, hero-poster.jpg, gate-bg.jpg, blue-bg.jpg, song.mp3
 Host them in one folder (Vercel, Netlify, GitHub Pages, etc.). Wishes only save when the site is online.
 
 ## 1. Website address
@@ -32,7 +32,7 @@ service cloud.firestore {
 Anyone can read and add wishes; nobody can edit or delete them from the site. Delete unwanted wishes in the Firebase console. The Firebase web keys are meant to be public. Until config.js is filled in, the site runs in preview mode (a wish shows only on that visitor's screen).
 
 ## 3. Location QR code
-The Venue buttons open a Google Maps search for "Kings Resort, Sayli Road, Beside Namo Medical College, Silvassa, Dadra & Nagar Haveli". The original card's QR destination was not available. When you have it, replace the Google Maps links (search for `google.com/maps/search`) in index.html with that link.
+The Venue buttons open a Google Maps search for "Kings Resort, Sayli Road, Beside Namo Medical College, Silvassa, Dadra & Nagar Haveli". The original card's QR destination was not available. When you have it, replace the Google Maps links (search for `google.com/maps/search`) in index.html with that link, and regenerate location-qr.png for it.
 
 ## Notes
 - No RSVP form on this site (not requested).
