@@ -349,6 +349,21 @@ footer a:hover{color:#fff;border-color:#fff}
 .close h2{white-space:normal;line-height:1.3;letter-spacing:.12em}
 .close h2 span{display:block;font-size:.6em;letter-spacing:.2em;margin-top:6px;color:var(--gold)}
 .close .msg2{max-width:440px;margin:28px auto 0;font-family:var(--display);font-style:italic;font-size:19px;line-height:1.7;color:#5e7367}
+
+/* couple film + highlighted dates */
+.couple{padding:76px 0 12px;text-align:center}
+.couple h2{font-size:clamp(30px,5vw,42px);color:var(--ink);line-height:1.25;margin-top:8px}
+.couple h2 em{color:var(--blue);font-style:italic}
+.film{max-width:380px;margin:30px auto 0;padding:8px;border:1px solid rgba(195,161,91,.65);border-radius:200px 200px 18px 18px;background:#fff;box-shadow:0 18px 44px rgba(79,111,93,.16)}
+.film video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:192px 192px 12px 12px;background:#faf3e8}
+.savedates{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:380px;margin:22px auto 0}
+.sd{display:block;text-decoration:none;padding:18px 6px 16px;border-radius:14px;border:1px solid #c29d55;outline:1px solid rgba(255,255,255,.55);outline-offset:-6px;color:#fff;box-shadow:0 14px 30px rgba(79,111,93,.28);background:linear-gradient(180deg,#5f8270,#3f5a4b)}
+.sd.rec{background:linear-gradient(180deg,#a8606f,#824352);box-shadow:0 14px 30px rgba(152,82,99,.28)}
+.sd span{display:block;font-family:var(--label);text-transform:uppercase}
+.sd .ev{font-size:11.5px;font-weight:600;letter-spacing:.24em;color:#f6e3b8}
+.sd b{display:block;font-family:var(--display);font-weight:600;font-size:64px;line-height:1.05;margin-top:4px;font-variant-numeric:lining-nums}
+.sd .mo{font-size:10.5px;letter-spacing:.2em}
+.sd .wd{font-size:9px;letter-spacing:.24em;margin-top:8px;opacity:.9}
 </style>
 </head>
 <body>
@@ -422,6 +437,30 @@ footer a:hover{color:#fff;border-color:#fff}
 <div class="marquee" aria-hidden="true"><div>
   Anawaz <i>&#10022;</i> Adu. Shaista <i>&#10022;</i> Nikah &middot; 19 December 2026 <i>&#10022;</i> Reception &middot; 20 December 2026 <i>&#10022;</i> Kings Resort <i>&#10022;</i> Silvassa <i>&#10022;</i> Anawaz <i>&#10022;</i> Adu. Shaista <i>&#10022;</i> Nikah &middot; 19 December 2026 <i>&#10022;</i> Reception &middot; 20 December 2026 <i>&#10022;</i> Kings Resort <i>&#10022;</i> Silvassa <i>&#10022;</i> 
 </div></div>
+
+<section class="couple" aria-labelledby="couple-h">
+  <div class="wrap">
+    <p class="eyebrow">Save the date</p>
+    <h2 id="couple-h">Anawaz <em>&amp;</em> Adu. Shaista</h2>
+    <div class="film">
+      <video id="couple-video" src="couple.mp4" poster="couple-poster.jpg" muted playsinline webkit-playsinline preload="metadata" width="720" height="1280" aria-label="Illustration of the couple under a floral arch with falling rose petals"></video>
+    </div>
+    <div class="savedates">
+      <a class="sd" href="#event">
+        <span class="ev">Nikah</span>
+        <b>19</b>
+        <span class="mo">December 2026</span>
+        <span class="wd">Saturday</span>
+      </a>
+      <a class="sd rec" href="#event">
+        <span class="ev">Reception</span>
+        <b>20</b>
+        <span class="mo">December 2026</span>
+        <span class="wd">Sunday</span>
+      </a>
+    </div>
+  </div>
+</section>
 
 <section class="count-sec" aria-labelledby="count-label">
   <div class="wrap">
@@ -625,6 +664,16 @@ footer a:hover{color:#fff;border-color:#fff}
   document.addEventListener("visibilitychange", function(){
     if(document.hidden){ au.pause(); } else { if(want){ au.play().catch(function(){}); } playVideo(); }
   });
+
+  // couple film: plays when scrolled into view, then rests on the last frame
+  var cv = $("couple-video");
+  if(cv && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    cv.muted = true;
+    new IntersectionObserver(function(es){
+      if(es[es.length-1].isIntersecting){ var p = cv.play(); if(p && p.catch){ p.catch(function(){ cv.controls = true; }); } }
+      else { cv.pause(); }
+    }, {threshold:.35}).observe(cv);
+  } else if(cv){ cv.controls = true; }
 
   // Wishes -> Firebase Firestore (live)
   var wf = $("wish-form"), wb = $("w-btn"), wh = $("w-hint"), grid = $("w-grid"), cnt = $("w-count"), fb = null, local = [];
